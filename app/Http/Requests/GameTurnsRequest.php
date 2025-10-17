@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
+
 class GameTurnsRequest extends FormRequest
 {
     /**
@@ -11,7 +12,7 @@ class GameTurnsRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -22,7 +23,9 @@ class GameTurnsRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'players' => 'nullable|integer|min:1|max:26',
+            'turns' => 'nullable|integer|min:1|max:1000',
+            'start_player' => 'nullable|string|size:1|regex:/^[A-Z]$/',
         ];
     }
 }
